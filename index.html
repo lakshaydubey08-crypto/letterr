@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Letter</title>
+
+<style>
+:root{
+  --pink:#f4b6c2;
+  --bg1:#fde2e4;
+  --bg2:#eac7c7;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+body{
+  height:100vh;
+  padding:env(safe-area-inset-top)
+          env(safe-area-inset-right)
+          env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:-apple-system,BlinkMacSystemFont,serif;
+  overflow:hidden;
+}
+#lock{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  text-align:center;
+  padding:24px;
+}
+#lock input{
+  margin-top:14px;
+  padding:14px;
+  width:85%;
+  max-width:280px;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+}
+#lock button{
+  margin-top:16px;
+  padding:12px 32px;
+  border-radius:25px;
+  border:none;
+  background:var(--pink);
+  font-size:16px;
+}
+.container{text-align:center;}
+.envelope{
+  width:240px;
+  height:160px;
+  background:#fff;
+  border-radius:10px;
+  position:relative;
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  border-left:120px solid transparent;
+  border-right:120px solid transparent;
+  border-top:80px solid var(--pink);
+}
+.letter{
+  position:absolute;
+  width:90%;
+  left:50%;
+  top:20px;
+  transform:translateX(-50%);
+  background:#fffdf8;
+  border-radius:10px;
+  padding:18px;
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+  opacity:0;
+  transition:all 1s ease;
+}
+.letter.open{
+  top:-260px;
+  opacity:1;
+}
+.letter h3{
+  font-family:cursive;
+  margin-bottom:10px;
+}
+.letter p{
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:10px;
+}
+.hint{
+  margin-top:14px;
+  font-size:14px;
+  color:#444;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock">
+  <h2>This letter is private</h2>
+  <p style="opacity:.8;margin-top:6px;">Enter password</p>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="unlock()">Open</button>
+</div>
+
+<div class="container">
+  <div class="envelope" onclick="openLetter()">
+    <div class="letter" id="letter">
+      <h3>Dear Akshu,</h3>
+      <p>I’ve replayed so many moments in my head.</p>
+      <p>Things I should’ve said.</p>
+      <p>Things I should’ve understood.</p>
+      <p>I’m sorry for hurting you,</p>
+      <p>for choosing distance when I should’ve chosen you.</p>
+      <p>You never deserved confusion or silence.</p>
+      <p>You deserved patience, care, and reassurance.</p>
+      <p>No matter what happens next,</p>
+      <p>I want you to know this is real.</p>
+      <p><strong>I am sorry, Akshu.</strong></p>
+    </div>
+  </div>
+  <div class="hint">Tap the envelope</div>
+</div>
+
+<script>
+const PASSWORD = "akshu"; // change if needed
+function unlock(){
+  if(document.getElementById("pass").value === PASSWORD){
+    document.getElementById("lock").style.display="none";
+  }else{
+    alert("Wrong password");
+  }
+}
+function openLetter(){
+  document.getElementById("letter").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
